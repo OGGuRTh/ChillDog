@@ -122,3 +122,35 @@ struct HomeView: View {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 }
+
+struct MenuRow: View {
+    let icon: String
+    let title: String
+    var accessory: Bool = false
+    var compact: Bool = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .frame(width: 24)
+                Text(title)
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundStyle(.white)
+                Spacer()
+                if accessory {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.45))
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, compact ? 13 : 17)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
