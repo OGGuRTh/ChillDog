@@ -144,10 +144,12 @@ struct HomeView: View {
     }
 }
 
-// MARK: - Tweaks
+
+ // MARK: - Tweaks
 
 struct TweaksView: View {
-    @State private var checkCompleted = false
+    @State private var lastCheck = Date()
+    @State private var showFootnoteInfo = false
 
     var body: some View {
         ZStack {
@@ -159,7 +161,7 @@ struct TweaksView: View {
                         .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 
-                    Text("EXPLOIT STATUS")
+                    Text("COMPONENT STATUS")
                         .font(.system(size: 12, weight: .bold))
                         .tracking(1.5)
                         .foregroundStyle(.white.opacity(0.55))
@@ -178,7 +180,7 @@ struct TweaksView: View {
 
                             ExploitStatusRow(
                                 name: "Sandbox access",
-                                detail: "External file access",
+                                detail: "Access verification",
                                 status: "Not verified",
                                 symbol: "lock.fill",
                                 active: false
@@ -186,26 +188,76 @@ struct TweaksView: View {
                         }
                     }
 
-                    Text(
-                        checkCompleted
-                        ? "Check completed. No integrated exploit engine was detected."
-                        : "Checking components..."
-                    )
-                    .font(.system(size: 13))
-                    .foregroundStyle(.white.opacity(0.58))
+                    Button {
+                        lastCheck = Date()
+                    } label: {
+                        HStack {
+                            Image(systemName: "arrow.clockwise")
+                            Text("Refresh status")
+                        }
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 15)
+                        .background(.white.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
 
-                    Text("Available tweaks will appear here.")
-                        .font(.system(size: 15))
-                        .foregroundStyle(.white.opacity(0.65))
-                        .padding(.top, 10)
+                    Text("Last check: \(lastCheck.formatted(date: .omitted, time: .standard))")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.white.opacity(0.5))
+
+                    Text("AVAILABLE TWEAKS")
+                        .font(.system(size: 12, weight: .bold))
+                        .tracking(1.5)
+                        .foregroundStyle(.white.opacity(0.55))
+                        .padding(.top, 8)
+
+                    GlassPanel {
+                        Button {
+                            showFootnoteInfo = true
+                        } label: {
+                            HStack(spacing: 13) {
+                                Image(systemName: "text.alignleft")
+                                    .font(.system(size: 20))
+                                    .frame(width: 25)
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Lock Screen Footnote")
+                                        .font(.system(size: 16, weight: .semibold))
+
+                                    Text("Change the lock screen text")
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(.white.opacity(0.58))
+                                }
+
+                                Spacer()
+
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(.white.opacity(0.45))
+                            }
+                            .foregroundStyle(.white)
+                            .padding(17)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    Text("The footnote editor is not implemented yet.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.white.opacity(0.5))
                 }
                 .padding(.horizontal, 26)
                 .padding(.top, 25)
+                .padding(.bottom, 35)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            checkComponents()
+        .alert("Lock Screen Footnote", isPresented: $showFootnoteInfo) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("System-wide Lock Screen customization is not available in this build yet.")
         }
     }
 
@@ -215,15 +267,8 @@ struct TweaksView: View {
             .frame(height: 1)
             .padding(.leading, 38)
     }
-
-    private func checkComponents() {
-        // Проверяем только наличие интеграции.
-        // Наличие файла не подтверждает успешный запуск эксплойта.
-        checkCompleted = true
-    }
 }
 
-// MARK: - Exploit status
 
 private struct ExploitStatusRow: View {
     let name: String
