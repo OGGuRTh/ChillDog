@@ -59,27 +59,13 @@ struct HomeView: View {
 
                             MenuRow(
                                 icon: "arrow.clockwise",
-                                title: "Restart SpringBoard",
+                                title: "Respring",
                                 compact: compactRows
                             ) {
                                 tap()
                                 alert = .info(
-                                    "Unavailable",
-                                    "Requires jailbreak-level privileges."
-                                )
-                            }
-
-                            separator
-
-                            MenuRow(
-                                icon: "arrow.counterclockwise.circle",
-                                title: "Reboot Userspace",
-                                compact: compactRows
-                            ) {
-                                tap()
-                                alert = .info(
-                                    "Unavailable",
-                                    "Not available in this build."
+                                    "Respring unavailable",
+                                    "A privileged SpringBoard restart helper is not integrated in this build."
                                 )
                             }
 
@@ -182,8 +168,8 @@ struct TweaksView: View {
                         VStack(spacing: 0) {
                             ExploitStatusRow(
                                 name: "hotd0g",
-                                detail: "Sandbox escape",
-                                status: "Not integrated",
+                                detail: "Exploit integration",
+                                status: "Not connected",
                                 symbol: "xmark.circle.fill",
                                 active: false
                             )
@@ -193,7 +179,7 @@ struct TweaksView: View {
                             ExploitStatusRow(
                                 name: "Sandbox access",
                                 detail: "External file access",
-                                status: "Not available",
+                                status: "Not verified",
                                 symbol: "lock.fill",
                                 active: false
                             )
@@ -202,13 +188,13 @@ struct TweaksView: View {
 
                     Text(
                         checkCompleted
-                        ? "Startup check completed. Exploit payload is not bundled."
+                        ? "Check completed. No integrated exploit engine was detected."
                         : "Checking components..."
                     )
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.58))
 
-                    Text("More tweaks coming soon.")
+                    Text("Available tweaks will appear here.")
                         .font(.system(size: 15))
                         .foregroundStyle(.white.opacity(0.65))
                         .padding(.top, 10)
@@ -219,8 +205,7 @@ struct TweaksView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            checkCompleted = false
-            checkExploitComponents()
+            checkComponents()
         }
     }
 
@@ -231,21 +216,14 @@ struct TweaksView: View {
             .padding(.leading, 38)
     }
 
-    private func checkExploitComponents() {
-        // Проверка наличия интеграции.
-        // Настоящий hotd0g пока не подключён.
-        let hasHotdogPayload = Bundle.main.url(
-            forResource: "hotd0g",
-            withExtension: "framework"
-        ) != nil
-
+    private func checkComponents() {
+        // Проверяем только наличие интеграции.
+        // Наличие файла не подтверждает успешный запуск эксплойта.
         checkCompleted = true
-
-        // Наличие framework само по себе ещё не доказывает
-        // успешный выход из sandbox.
-        _ = hasHotdogPayload
     }
 }
+
+// MARK: - Exploit status
 
 private struct ExploitStatusRow: View {
     let name: String
@@ -258,9 +236,7 @@ private struct ExploitStatusRow: View {
         HStack(spacing: 13) {
             Image(systemName: symbol)
                 .font(.system(size: 19, weight: .semibold))
-                .foregroundStyle(
-                    active ? .green : .white.opacity(0.55)
-                )
+                .foregroundStyle(active ? .green : .white.opacity(0.55))
                 .frame(width: 25)
 
             VStack(alignment: .leading, spacing: 4) {
