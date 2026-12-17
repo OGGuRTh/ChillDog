@@ -232,7 +232,7 @@ struct TweaksView: View {
                                     Text("Lock Screen Footnote")
                                         .font(.system(size: 16, weight: .semibold))
 
-                                    Text("Not implemented yet")
+                                    Text("Editor and preview")
                                         .font(.system(size: 12))
                                         .foregroundStyle(.white.opacity(0.58))
                                 }
