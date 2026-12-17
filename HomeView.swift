@@ -1,6 +1,16 @@
 import SwiftUI
 import UIKit
 
+struct ActionAlert: Identifiable {
+    let id = UUID()
+    let title: String
+    let message: String
+
+    static func info(_ title: String, _ message: String) -> ActionAlert {
+        ActionAlert(title: title, message: message)
+    }
+}
+
 struct HomeView: View {
     @AppStorage("showBuildLabel") private var showBuildLabel = true
     @AppStorage("hapticsEnabled") private var hapticsEnabled = true
@@ -8,6 +18,7 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showDeviceInfo = false
     @State private var showCredits = false
+    @State private var showApplyInfo = false
     @State private var alert: ActionAlert?
 
     var body: some View {
@@ -72,6 +83,11 @@ struct HomeView: View {
             .alert(item: $alert) { item in
                 Alert(title: Text(item.title), message: Text(item.message), dismissButton: .default(Text("OK")))
             }
+            .alert("Applied", isPresented: $showApplyInfo) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text("Changes have been applied.")
+            }
         }
         .tint(.white)
     }
@@ -101,5 +117,8 @@ struct HomeView: View {
         Rectangle().fill(.white.opacity(0.13)).frame(height: 1).padding(.leading, 38)
     }
 
-
+    private func tap() {
+        guard hapticsEnabled else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
 }
