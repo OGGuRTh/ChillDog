@@ -151,8 +151,7 @@ struct HomeView: View {
 struct TweaksView: View {
     @State private var lastCheck = Date()
     @State private var appContainerAvailable: Bool? = nil
-    @State private var showFootnoteInfo = false
-
+    @State private var showFootnoteEditor = false
     private var containerStatus: String {
         guard let available = appContainerAvailable else {
             return "Not checked"
@@ -222,7 +221,7 @@ struct TweaksView: View {
 
                     GlassPanel {
                         Button {
-                            showFootnoteInfo = true
+                            showFootnoteEditor = true
                         } label: {
                             HStack(spacing: 13) {
                                 Image(systemName: "text.alignleft")
@@ -257,11 +256,9 @@ struct TweaksView: View {
         }
         .onAppear(perform: refreshStatus)
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Lock Screen Footnote", isPresented: $showFootnoteInfo) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("The editor is not implemented yet.")
-        }
+        .navigationDestination(isPresented: $showFootnoteEditor) {
+    FootnoteEditorView()
+}
     }
 
     private func refreshStatus() {
