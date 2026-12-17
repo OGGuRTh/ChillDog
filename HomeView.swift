@@ -147,9 +147,18 @@ struct HomeView: View {
 
  // MARK: - Tweaks
 
+
 struct TweaksView: View {
     @State private var lastCheck = Date()
+    @State private var appContainerAvailable: Bool? = nil
     @State private var showFootnoteInfo = false
+
+    private var containerStatus: String {
+        guard let available = appContainerAvailable else {
+            return "Not checked"
+        }
+        return available ? "Available" : "Unavailable"
+    }
 
     var body: some View {
         ZStack {
@@ -170,8 +179,8 @@ struct TweaksView: View {
                         VStack(spacing: 0) {
                             ExploitStatusRow(
                                 name: "hotd0g",
-                                detail: "Exploit integration",
-                                status: "Not connected",
+                                detail: "Integration status",
+                                status: "Not integrated",
                                 symbol: "xmark.circle.fill",
                                 active: false
                             )
@@ -179,28 +188,25 @@ struct TweaksView: View {
                             separator
 
                             ExploitStatusRow(
-                                name: "Sandbox access",
-                                detail: "Access verification",
-                                status: "Not verified",
-                                symbol: "lock.fill",
-                                active: false
+                                name: "App container",
+                                detail: "Own app storage",
+                                status: containerStatus,
+                                symbol: appContainerAvailable == true
+                                    ? "checkmark.circle.fill"
+                                    : "lock.fill",
+                                active: appContainerAvailable == true
                             )
                         }
                     }
 
-                    Button {
-                        lastCheck = Date()
-                    } label: {
-                        HStack {
-                            Image(systemName: "arrow.clockwise")
-                            Text("Refresh status")
-                        }
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 15)
-                        .background(.white.opacity(0.12))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    Button(action: refreshStatus) {
+                        Label("Refresh status", systemImage: "arrow.clockwise")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 15)
+                            .background(.white.opacity(0.12))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                     .buttonStyle(.plain)
 
@@ -227,7 +233,7 @@ struct TweaksView: View {
                                     Text("Lock Screen Footnote")
                                         .font(.system(size: 16, weight: .semibold))
 
-                                    Text("Change the lock screen text")
+                                    Text("Not implemented yet")
                                         .font(.system(size: 12))
                                         .foregroundStyle(.white.opacity(0.58))
                                 }
@@ -243,22 +249,25 @@ struct TweaksView: View {
                         }
                         .buttonStyle(.plain)
                     }
-
-                    Text("The footnote editor is not implemented yet.")
-                        .font(.system(size: 12))
-                        .foregroundStyle(.white.opacity(0.5))
                 }
                 .padding(.horizontal, 26)
                 .padding(.top, 25)
                 .padding(.bottom, 35)
             }
         }
+        .onAppear(perform: refreshStatus)
         .navigationBarTitleDisplayMode(.inline)
         .alert("Lock Screen Footnote", isPresented: $showFootnoteInfo) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("System-wide Lock Screen customization is not available in this build yet.")
+            Text("The editor is not implemented yet.")
         }
+    }
+
+    private func refreshStatus() {
+        let result = ComponentDiagnostics.checkAppContainer()
+        appContainerAvailable = result.available
+        lastCheck = Date()
     }
 
     private var separator: some View {
@@ -268,6 +277,7 @@ struct TweaksView: View {
             .padding(.leading, 38)
     }
 }
+
 
 
 private struct ExploitStatusRow: View {
