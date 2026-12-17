@@ -120,6 +120,7 @@ struct HomeView: View {
 
 struct TweaksView: View {
     @State private var showFootnoteEditor = false
+    @State private var showHotdog = false
 
     var body: some View {
         ZStack {
@@ -132,33 +133,28 @@ struct TweaksView: View {
                         .foregroundStyle(.white)
 
                     GlassPanel {
-                        Button {
-                            showFootnoteEditor = true
-                        } label: {
-                            HStack(spacing: 13) {
-                                Image(systemName: "text.alignleft")
-                                    .font(.system(size: 20))
-                                    .frame(width: 25)
-
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("Lock Screen Footnote")
-                                        .font(.system(size: 16, weight: .semibold))
-
-                                    Text("Customize Lock Screen text")
-                                        .font(.system(size: 12))
-                                        .foregroundStyle(.white.opacity(0.58))
-                                }
-
-                                Spacer()
-
-                                Image(systemName: "chevron.right")
-                                    .foregroundStyle(.white.opacity(0.45))
+                        VStack(spacing: 0) {
+                            tweakRow(
+                                icon: "pawprint.fill",
+                                title: "hotd0g",
+                                subtitle: "System component"
+                            ) {
+                                showHotdog = true
                             }
-                            .foregroundStyle(.white)
-                            .padding(17)
-                            .contentShape(Rectangle())
+
+                            Rectangle()
+                                .fill(.white.opacity(0.13))
+                                .frame(height: 1)
+                                .padding(.leading, 38)
+
+                            tweakRow(
+                                icon: "text.alignleft",
+                                title: "Lock Screen Footnote",
+                                subtitle: "Customize Lock Screen text"
+                            ) {
+                                showFootnoteEditor = true
+                            }
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, 26)
@@ -170,6 +166,42 @@ struct TweaksView: View {
         .navigationDestination(isPresented: $showFootnoteEditor) {
             FootnoteEditorView()
         }
+        .navigationDestination(isPresented: $showHotdog) {
+            HotdogView()
+        }
+    }
+
+    private func tweakRow(
+        icon: String,
+        title: String,
+        subtitle: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 13) {
+                Image(systemName: icon)
+                    .font(.system(size: 20))
+                    .frame(width: 25)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 16, weight: .semibold))
+
+                    Text(subtitle)
+                        .font(.system(size: 12))
+                        .foregroundStyle(.white.opacity(0.58))
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(.white.opacity(0.45))
+            }
+            .foregroundStyle(.white)
+            .padding(17)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
