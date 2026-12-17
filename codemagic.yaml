@@ -6,6 +6,37 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Generate Xcode project
+        script: |
+          brew install xcodegen
+          mkdir -p AppAssets/Assets.xcassets/AppIcon.appiconset
+          cp Contents.json AppAssets/Assets.xcassets/AppIcon.appiconset/ 2>/dev/null || true
+          cp chilldog-icon.png AppAssets/Assets.xcassets/AppIcon.appiconset/ 2>/dev/null || true
+          cat << 'EOF' > project.yml
+          name: ChillDog
+          options:
+            bundleIdPrefix: com.chilldog
+          targets:
+            ChillDog:
+              type: application
+              platform: iOS
+              deploymentTarget: "16.0"
+              sources:
+                - path: .
+                  includes:
+                    - "*.swift"
+                - path: AppAssets
+                - path: chilldog-background.jpg
+                  optional: true
+              settings:
+                base:
+                  GENERATE_INFOPLIST_FILE: YES
+                  INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+                  INFOPLIST_KEY_UILaunchScreen_Generation: YES
+                  INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+                  ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+          EOF
+          xcodegen generate
       - name: Build .app
         script: |
           xcodebuild \
