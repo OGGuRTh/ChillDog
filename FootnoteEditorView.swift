@@ -6,6 +6,7 @@ struct FootnoteEditorView: View {
     private var footnoteText = ""
 
     @State private var showResetConfirmation = false
+    @FocusState private var editorFocused: Bool
 
     private let characterLimit = 120
 
@@ -26,25 +27,41 @@ struct FootnoteEditorView: View {
 
                     GlassPanel {
                         VStack(alignment: .leading, spacing: 12) {
-                            TextEditor(text: $footnoteText)
-                                .scrollContentBackground(.hidden)
-                                .foregroundStyle(.white)
-                                .font(.system(size: 16))
-                                .frame(minHeight: 115)
-                                .onChange(of: footnoteText) { newValue in
-                                    if newValue.count > characterLimit {
-                                        footnoteText = String(newValue.prefix(characterLimit))
-                                    }
+                            ZStack(alignment: .topLeading) {
+                                if footnoteText.isEmpty {
+                                    Text("Enter your custom text...")
+                                        .foregroundStyle(.white.opacity(0.35))
+                                        .padding(.horizontal, 5)
+                                        .padding(.vertical, 8)
+                                        .allowsHitTesting(false)
                                 }
 
+                                TextEditor(text: $footnoteText)
+                                    .focused($editorFocused)
+                                    .scrollContentBackground(.hidden)
+                                    .foregroundStyle(.white)
+                                    .font(.system(size: 16))
+                                    .frame(minHeight: 115)
+                                    .onChange(of: footnoteText) { newValue in
+                                        if newValue.count > characterLimit {
+                                            footnoteText = String(
+                                                newValue.prefix(characterLimit)
+                                            )
+                                        }
+                                    }
+                            }
+
                             HStack {
-                                Text("Your custom footnote")
-                                    .foregroundStyle(.white.opacity(0.5))
+                                Label(
+                                    "Saved on this device",
+                                    systemImage: "checkmark.circle.fill"
+                                )
+                                .foregroundStyle(.green.opacity(0.85))
 
                                 Spacer()
 
                                 Text("\(footnoteText.count)/\(characterLimit)")
-                                    .foregroundStyle(.white.opacity(0.5))
+                                    .foregroundStyle(.white.opacity(0.55))
                             }
                             .font(.system(size: 12))
                         }
@@ -70,37 +87,45 @@ struct FootnoteEditorView: View {
 
                             Spacer()
 
-                            Text(footnoteText.isEmpty
-                                 ? "Your footnote will appear here"
-                                 : footnoteText)
-                                .font(.system(size: 13))
-                                .foregroundStyle(.white.opacity(
-                                    footnoteText.isEmpty ? 0.4 : 0.9
-                                ))
-                                .multilineTextAlignment(.center)
-                                .padding(.horizontal, 12)
-                                .padding(.bottom, 20)
+                            Text(
+                                footnoteText.isEmpty
+                                ? "Your footnote will appear here"
+                                : footnoteText
+                            )
+                            .font(.system(size: 13))
+                            .foregroundStyle(.white.opacity(
+                                footnoteText.isEmpty ? 0.4 : 0.9
+                            ))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 12)
+                            .padding(.bottom, 20)
                         }
                         .padding(.vertical, 24)
                     }
                     .frame(height: 230)
 
                     Button {
+                        editorFocused = false
                         showResetConfirmation = true
                     } label: {
-                        Label("Reset text", systemImage: "arrow.counterclockwise")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 15)
-                            .background(.white.opacity(0.12))
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        Label(
+                            "Reset text",
+                            systemImage: "arrow.counterclockwise"
+                        )
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 15)
+                        .background(.white.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                     .buttonStyle(.plain)
 
-                    Text("Text is saved automatically on this device. The preview does not apply changes to the actual iOS Lock Screen.")
-                        .font(.system(size: 12))
-                        .foregroundStyle(.white.opacity(0.5))
+                    Text(
+                        "Your text is stored locally. This preview does not modify the actual iOS Lock Screen."
+                    )
+                    .font(.system(size: 12))
+                    .foregroundStyle(.white.opacity(0.5))
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 25)
@@ -108,6 +133,14 @@ struct FootnoteEditorView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") {
+                    editorFocused = false
+                }
+            }
+        }
         .alert("Reset footnote?", isPresented: $showResetConfirmation) {
             Button("Cancel", role: .cancel) {}
             Button("Reset", role: .destructive) {
