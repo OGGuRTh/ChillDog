@@ -56,8 +56,9 @@ workflows:
 
               sources:
                 - path: .
-                  includes:
-                    - "*.swift"
+                  excludes:
+                    - build
+                    - .git
                 - path: AppAssets
 
               settings:
