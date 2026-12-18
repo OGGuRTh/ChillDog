@@ -6,6 +6,7 @@ struct ActionAlert: Identifiable {
     let id = UUID()
     let title: String
     let message: String
+    var showsRespring: Bool = false
 }
 
 struct HomeView: View {
@@ -14,13 +15,12 @@ struct HomeView: View {
     @AppStorage("compactRows") private var compactRows = false
 
     @State private var showTweaks = false
-    @State private var showFootnoteEditor = false
     @State private var alert: ActionAlert?
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        return "ChillDog \(version) (\(build))"
+        return "v\(version) (\(build))"
     }
 
     var body: some View {
@@ -54,10 +54,7 @@ struct HomeView: View {
                                 compact: compactRows
                             ) {
                                 tap()
-                                alert = ActionAlert(
-                                    title: "Unavailable",
-                                    message: "This feature is not available in this build."
-                                )
+                                showRespringConfirmation()
                             }
                         }
                     }
@@ -69,7 +66,8 @@ struct HomeView: View {
                         tap()
                         alert = ActionAlert(
                             title: "Apply",
-                            message: "There are no pending changes."
+                            message: "Чтобы применить твики, понадобится respring",
+                            showsRespring: true
                         )
                     } label: {
                         Text("Apply")
@@ -89,15 +87,23 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showTweaks) {
                 TweaksView()
             }
-            .navigationDestination(isPresented: $showFootnoteEditor) {
-                FootnoteEditorView()
-            }
             .alert(item: $alert) { item in
-                Alert(
-                    title: Text(item.title),
-                    message: Text(item.message),
-                    dismissButton: .default(Text("OK"))
-                )
+                if item.showsRespring {
+                    return Alert(
+                        title: Text(item.title),
+                        message: Text(item.message),
+                        primaryButton: .cancel(Text("Отмена")),
+                        secondaryButton: .default(Text("Respring")) {
+                            performRespring()
+                        }
+                    )
+                } else {
+                    return Alert(
+                        title: Text(item.title),
+                        message: Text(item.message),
+                        dismissButton: .default(Text("OK"))
+                    )
+                }
             }
         }
         .tint(.white)
@@ -129,6 +135,21 @@ struct HomeView: View {
             .fill(.white.opacity(0.13))
             .frame(height: 1)
             .padding(.leading, 38)
+    }
+
+    private func showRespringConfirmation() {
+        alert = ActionAlert(
+            title: "Respring",
+            message: "Перезапуск SpringBoard требует специальных системных привилегий.",
+            showsRespring: true
+        )
+    }
+
+    private func performRespring() {
+        alert = ActionAlert(
+            title: "Respring недоступен",
+            message: "В этой сборке ChillDog нет подключённого системного механизма respring."
+        )
     }
 
     private func tap() {
