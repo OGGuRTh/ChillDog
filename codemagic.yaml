@@ -59,6 +59,7 @@ workflows:
                   excludes:
                     - build
                     - .git
+                    - Hotd0g/Hotd0gEngine.swift
                 - path: AppAssets
 
               settings:
