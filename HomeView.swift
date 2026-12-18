@@ -14,6 +14,7 @@ struct HomeView: View {
     @AppStorage("compactRows") private var compactRows = false
 
     @State private var showTweaks = false
+    @State private var showFootnoteEditor = false
     @State private var alert: ActionAlert?
 
     private var appVersion: String {
@@ -28,8 +29,10 @@ struct HomeView: View {
                 BackgroundView()
 
                 VStack(spacing: 0) {
-                    header.padding(.top, 30)
-                    Spacer(minLength: 42)
+                    header
+                        .padding(.top, 30)
+
+                    Spacer()
 
                     GlassPanel {
                         VStack(spacing: 0) {
@@ -60,12 +63,34 @@ struct HomeView: View {
                     }
                     .padding(.horizontal, 28)
 
-                    Spacer(minLength: 50)
+                    Spacer()
+
+                    Button {
+                        tap()
+                        alert = ActionAlert(
+                            title: "Apply",
+                            message: "There are no pending changes."
+                        )
+                    } label: {
+                        Text("Apply")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 17)
+                            .background(.ultraThinMaterial)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 28)
+                    .padding(.bottom, 24)
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $showTweaks) {
                 TweaksView()
+            }
+            .navigationDestination(isPresented: $showFootnoteEditor) {
+                FootnoteEditorView()
             }
             .alert(item: $alert) { item in
                 Alert(
@@ -84,8 +109,6 @@ struct HomeView: View {
                 .font(.system(size: 54, weight: .bold, design: .rounded))
                 .tracking(-2.2)
                 .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
 
             if showBuildLabel {
                 Text("iOS \(UIDevice.current.systemVersion)")
@@ -96,10 +119,6 @@ struct HomeView: View {
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.white.opacity(0.65))
             }
-
-            Text("System tools & customization")
-                .font(.system(size: 17))
-                .foregroundStyle(.white.opacity(0.60))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 42)
@@ -118,7 +137,6 @@ struct HomeView: View {
     }
 }
 
-
 struct TweaksView: View {
     @State private var showFootnoteEditor = false
 
@@ -132,35 +150,28 @@ struct TweaksView: View {
                         .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 
-                    // Две карточки эксплойтов
                     ExploitLauncherView()
 
-                    // Остальные твики
-                    GlassPanel {
-                        VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Tweaks")
+                            .font(.system(size: 21, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+
+                        GlassPanel {
                             Button {
                                 showFootnoteEditor = true
                             } label: {
-                                HStack(spacing: 13) {
-                                    Image(systemName: "text.alignleft")
-                                        .font(.system(size: 20))
-                                        .frame(width: 25)
-
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text("Lock Screen Footnote")
-                                            .font(.system(size: 16, weight: .semibold))
-
-                                        Text("Customize Lock Screen text")
-                                            .font(.system(size: 12))
-                                            .foregroundStyle(.white.opacity(0.58))
-                                    }
+                                HStack {
+                                    Text("Lock Screen Footnote")
+                                        .font(.system(size: 16, weight: .semibold))
+                                        .foregroundStyle(.white)
 
                                     Spacer()
 
                                     Image(systemName: "chevron.right")
+                                        .font(.system(size: 13, weight: .semibold))
                                         .foregroundStyle(.white.opacity(0.45))
                                 }
-                                .foregroundStyle(.white)
                                 .padding(17)
                                 .contentShape(Rectangle())
                             }
