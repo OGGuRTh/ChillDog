@@ -63,6 +63,7 @@ workflows:
 
               settings:
                 base:
+                  SWIFT_OBJC_BRIDGING_HEADER: ChillDog-Bridging-Header.h
                   PRODUCT_BUNDLE_IDENTIFIER: com.chilldog.tweaks
                   PRODUCT_NAME: ChillDog
                   GENERATE_INFOPLIST_FILE: YES
