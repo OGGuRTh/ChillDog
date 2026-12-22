@@ -4,8 +4,7 @@ VIBECODED!!!!!!!!!❤️
 
 <div align="center">
   <br>
-  <a href="<img width="400" height="500" alt="image" src="https://github.com/user-attachments/assets/ca8db3b6-0e0e-4805-a3da-71e0eff31b82" />
-" alt="App Icon" width="150"></a>
+  <a href="https://ru.imgbb.com/"><img src="https://i.ibb.co/GQV7P8DY/image.png=true" alt="App Icon" width="150"></a>
   <br>
   <h1>ChillDog</h1>
   <p>iOS customization toolbox using the <a href="https://github.com/forcequitOS/worse_query">worse_query</a> and <a href="https://github.com/lostfnm/hotd0g">hotd0g</a> sandbox escape.</p>
