@@ -8,6 +8,7 @@ targets:
     deploymentTarget: "16.0"
     sources:
       - path: ChillDog
+      - path: AppAssets
       - path: ChillDog-Bridging-Header.h
       - path: ChillDog.entitlements
     settings:
