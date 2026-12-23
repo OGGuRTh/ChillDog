@@ -41,4 +41,7 @@ VIBECODED!!!!!!!!!❤️
 1.2 (Private) - Remaked UI. Still <a href="https://github.com/opa334/dopamine)">Dopamine</a> like UI
 <br>
 <br>
-1.3 (Working on) - not tested
+1.3 (Public) - Added working hotd0g exploit. Added file manager (with hotd0g sandbox escape). Added exploits manager. Added respring (not working). Added misc settings.
+<br>
+<br>
+1.4 (Working on) - not tested
