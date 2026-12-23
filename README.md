@@ -1,0 +1,39 @@
+VIBECODED!!!!!!!!!❤️
+
+
+
+<div align="center">
+  <br>
+  <a href="https://ru.imgbb.com/"><img src="https://i.ibb.co/GQV7P8DY/image.png=true" alt="App Icon" width="150"></a>
+  <br>
+  <h1>ChillDog</h1>
+  <p>iOS customization toolbox using the <a href="https://github.com/forcequitOS/worse_query">worse_query</a> and <a href="https://github.com/lostfnm/hotd0g">hotd0g</a> sandbox escape.</p>
+  <p>Supports iOS 15.0 to 27.3 (RC).</p>
+  ====================================
+</div>
+<h1>ㅤ</h1>
+<h1>Progress</h1>
+  
+  
+  
+  STATUS > beta
+  <br>
+  Ai using now > DeepSeek Harness + ChatGPT
+  </div>
+<h1>ㅤ</h1>
+<h1>Version history</h1>
+
+
+0.5 (Private) - Stealed <a href="https://github.com/opa334/dopamine)">Dopamine</a> UI. Nothing working.
+<br>
+<br>
+1.0 (Public) - Remaked bg and app icon. 1 fake tweak and fake exploits.
+<br>
+<br>
+1.1 (Private) - Work on tweaks and exploits.
+<br>
+<br>
+1.2 (Private) - Remaked UI. Still <a href="https://github.com/opa334/dopamine)">Dopamine</a> like UI
+<br>
+<br>
+1.3 (Working on) - not tested
