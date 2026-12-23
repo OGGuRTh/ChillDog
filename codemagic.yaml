@@ -22,7 +22,6 @@ workflows:
           EOF
           cp chilldog-background.jpg AppAssets/Assets.xcassets/ChillDogBackground.imageset/
           xcodegen generate --spec project.yml
-          xcodegen generate
       - name: Build
         script: |
           set -e
