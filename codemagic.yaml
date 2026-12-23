@@ -1,0 +1,38 @@
+workflows:
+  ios-unsigned:
+    name: ChillDog 1.2 — Unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Prepare assets
+        script: |
+          set -e
+          brew install xcodegen
+          test -f Contents.json
+          test -f chilldog-icon.png
+          test -f chilldog-background.jpg
+          mkdir -p AppAssets/Assets.xcassets/AppIcon.appiconset
+          mkdir -p AppAssets/Assets.xcassets/ChillDogBackground.imageset
+          cp Contents.json AppAssets/Assets.xcassets/AppIcon.appiconset/Contents.json
+          cp chilldog-icon.png AppAssets/Assets.xcassets/AppIcon.appiconset/
+          cat > AppAssets/Assets.xcassets/ChillDogBackground.imageset/Contents.json <<'EOF'
+          {"images":[{"filename":"chilldog-background.jpg","idiom":"universal"}],"info":{"author":"xcode","version":1}}
+          EOF
+          cp chilldog-background.jpg AppAssets/Assets.xcassets/ChillDogBackground.imageset/
+          xcodegen generate
+      - name: Build
+        script: |
+          set -e
+          xcodebuild -project ChillDog.xcodeproj -scheme ChillDog -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+      - name: Package
+        script: |
+          set -e
+          mkdir -p Payload
+          APP_PATH="build/Build/Products/Release-iphoneos/ChillDog.app"
+          test -d "$APP_PATH"
+          cp -R "$APP_PATH" Payload/
+          zip -r ChillDog.ipa Payload
+    artifacts:
+      - ChillDog.ipa
