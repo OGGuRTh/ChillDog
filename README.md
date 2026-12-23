@@ -11,6 +11,11 @@ VIBECODED!!!!!!!!!❤️
   <p>Supports iOS 15.0 to 27.3 (RC).</p>
   ====================================
 </div>
+
+> [!WARNING]
+> This app was built entirely using AI. Use at your own risk.
+
+
 <h1>ㅤ</h1>
 <h1>Progress</h1>
   
