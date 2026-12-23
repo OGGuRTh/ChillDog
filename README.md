@@ -17,13 +17,15 @@ VIBECODED!!!!!!!!!❤️
 
 
 <h1>ㅤ</h1>
-<h1>Progress</h1>
+<h1>Info</h1>
   
   
   
-  STATUS > beta
+  CHILLDOG STATUS > beta
   <br>
   Ai using now > DeepSeek Harness + ChatGPT
+  <br>
+  Tested devices > [IPhone 15,4/IOS 27.0.1 24A446]
   </div>
 <h1>ㅤ</h1>
 <h1>Version history</h1>
