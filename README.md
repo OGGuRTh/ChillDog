@@ -17,3 +17,4 @@ VIBECODED!!!!!!!!!❤️
   
   
   STATUS > beta
+  Ai using now > DeepSeek Harness + ChatGPT
