@@ -47,3 +47,6 @@ VIBECODED!!!!!!!!!❤️
 <br>
 <br>
 1.4 (Public) - Attempt to remake footnote tweak preview (ts looks fucking terrible). Attempt to fix respring (still not working).
+<br>
+<br>
+1.5 (Working on) - not tested
