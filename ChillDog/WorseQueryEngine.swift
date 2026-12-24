@@ -84,10 +84,8 @@ final class WorseQueryEngine {
     }
 
     private static func entitlementGroups() -> [String] {
-        guard let task = SecTaskCreateFromSelf(nil) else { return [] }
-        guard let value = SecTaskCopyValueForEntitlement(task, "com.apple.security.application-groups" as CFString, nil),
-              let groups = value as? [String] else { return [] }
-        return groups
+    [fallbackAppGroup]
+}
     }
 
     var isAppGroupAvailable: Bool {
