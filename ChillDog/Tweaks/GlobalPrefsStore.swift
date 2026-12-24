@@ -83,7 +83,7 @@ final class GPSStore: ObservableObject {
         try withPrefs { url in
             let data = try Data(contentsOf: url)
             let object = try PropertyListSerialization.propertyList(from: data, options: [], format: nil)
-            guard let dict = object as? [String: Any] else { throw "Файл префсов повреждён." }
+            guard let dict = object as? [String: Any] else { throw CDLocalizedError("Файл префсов повреждён.") }
             currentDict = dict
             if !FileManager.default.fileExists(atPath: GPURL.prefsBackup.path) {
                 try data.write(to: GPURL.prefsBackup)

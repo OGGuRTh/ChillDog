@@ -121,8 +121,12 @@ struct GestaltView: View {
                 Section {
                     CDToggleRow("Enable Stage Manager", isOn: store.mgKeyBinding([MGKey.stageMgr]))
                     if store.strVal(forKey: MGKey.deviceClass) == "iPhone" {
-                        CDToggleRow("Enable iPadOS UI", subtitle: "warning: may break device", tint: .orange,
-                                    isOn: store.mgTrollPadBinding())
+                        CDToggleRow(
+                            "Enable iPadOS UI",
+                            subtitle: "warning: may break device",
+                            isOn: store.mgTrollPadBinding(),
+                            tint: .orange
+                        )
                     }
                 } header: {
                     CDHeaderLabel("iPadOS", symbol: "ipad")
@@ -204,7 +208,7 @@ struct GestaltView: View {
                 }
                 cacheExtra[MGKey.prodType] = mgProductType
             } else {
-                throw "Не удалось изменить ключи MobileGestalt."
+                throw CDLocalizedError("Не удалось изменить ключи MobileGestalt.")
             }
             try store.save()
             CDHaptics.soft()
@@ -241,7 +245,6 @@ struct GestaltView: View {
             title: "Сбросить MobileGestalt?",
             message: "Будет удалён кеш MobileGestalt. Редкий шанс софтбрика устройства. Рекомендуется перезагрузка.",
             confirmLabel: "Сбросить",
-            showCancel: true,
             onConfirm: {
                 do {
                     try store.resetFileSystem()
@@ -250,7 +253,8 @@ struct GestaltView: View {
                 } catch {
                     alert = CDAlert(title: "Ошибка сброса", message: error.localizedDescription)
                 }
-            }
+            },
+            showCancel: true
         )
     }
 }

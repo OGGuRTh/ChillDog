@@ -75,7 +75,7 @@ enum CDFootnoteStore {
         let plist = "/private/var/mobile/Library/Preferences/com.apple.springboard.plist"
         try Hotd0gEngine.shared.withAccess(path: plist, requireWritable: true) { accessible in
             guard let dict = NSMutableDictionary(contentsOf: URL(fileURLWithPath: accessible)) else {
-                throw "Не удалось открыть com.apple.springboard.plist"
+                throw CDLocalizedError("Не удалось открыть com.apple.springboard.plist")
             }
             dict["SBCustomLockScreenFootnote"] = text
             dict["SBDidSetCustomLockScreenFootnote"] = true

@@ -7,6 +7,16 @@ import UIKit
 
 // MARK: Alerts
 
+struct CDLocalizedError: LocalizedError {
+    let message: String
+
+    init(_ message: String) {
+        self.message = message
+    }
+
+    var errorDescription: String? { message }
+}
+
 struct CDAlert: Identifiable {
     let id = UUID()
     let title: String

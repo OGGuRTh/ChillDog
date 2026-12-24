@@ -90,7 +90,7 @@ final class GestaltStore: ObservableObject {
         do {
             mgData = try Data(contentsOf: MGURL.fsGestaltURL)
         } catch {
-            throw "Не удалось прочитать MobileGestalt: \(error.localizedDescription)"
+            throw CDLocalizedError("Не удалось прочитать MobileGestalt: \(error.localizedDescription)")
         }
 
         if !FileManager.default.fileExists(atPath: MGURL.savedGestaltURL.path) {
@@ -100,7 +100,7 @@ final class GestaltStore: ObservableObject {
         }
 
         guard let dict = NSMutableDictionary(contentsOf: MGURL.fsGestaltURL) else {
-            throw "Не удалось открыть MobileGestalt.plist как словарь."
+            throw CDLocalizedError("Не удалось открыть MobileGestalt.plist как словарь.")
         }
         mgCurrentDict = dict
         return dict
@@ -227,7 +227,7 @@ final class GestaltStore: ObservableObject {
 
     func revert() throws {
         guard let saved = NSMutableDictionary(contentsOf: MGURL.savedGestaltURL) else {
-            throw "Резервная копия OriginalGestalt.plist не найдена."
+            throw CDLocalizedError("Резервная копия OriginalGestalt.plist не найдена.")
         }
         try ensureAccess()
         mgCurrentDict = saved
@@ -244,8 +244,4 @@ final class GestaltStore: ObservableObject {
             try FileManager.default.removeItem(at: MGURL.savedGestaltURL)
         }
     }
-}
-
-extension String: LocalizedError {
-    public var errorDescription: String? { self }
 }
