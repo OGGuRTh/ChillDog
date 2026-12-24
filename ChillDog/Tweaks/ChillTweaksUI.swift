@@ -28,8 +28,8 @@ struct CDAlert: Identifiable {
 
 extension View {
     /// Small presenter for the tweak screens; attaches a single `.alert(item:)`.
-    func cdAlert(_ alert: Binding<CDAlert?>) -> some View {
-        alert(item: alert) { item in
+    func cdAlert(_ alertBinding: Binding<CDAlert?>) -> some View {
+    self.alert(item: alertBinding) { item in
             if let onConfirm = item.onConfirm {
                 return Alert(
                     title: Text(item.title),
