@@ -55,5 +55,5 @@ VIBECODED!!!!!!!!!❤️
 1.5 (???) - ???
 <br>
 <br>
-1.6 (???) - ???
+1.6 (Working on) - not tested
 <h1>ㅤ</h1>
