@@ -9,8 +9,8 @@ VIBECODED!!!!!!!!!❤️
   <h1>ChillDog</h1>
   <p>iOS customization toolbox using the <a href="https://github.com/forcequitOS/worse_query">worse_query</a> and <a href="https://github.com/lostfnm/hotd0g">hotd0g</a> sandbox escape.</p>
   <p>Supports iOS 15.0 to 27.3 (RC).</p>
-  <a href="https://jailbreak.party"><img alt="Static Badge" src="https://img.shields.io/badge/vibecoded%20shit%E2%9D%A4%EF%B8%8F-blue"></a> ||
-  <a href="https://jailbreak.party"><img alt="Static Badge" src="https://img.shields.io/badge/%E2%9D%A4%EF%B8%8FIOS%E2%86%90-%E2%86%92app%E2%9D%A4%EF%B8%8F-blue"></a>
+  <a href=""><img alt="Static Badge" src="https://img.shields.io/badge/vibecoded%20shit%E2%9D%A4%EF%B8%8F-blue"></a> ||
+  <a href=""><img alt="Static Badge" src="https://img.shields.io/badge/%E2%9D%A4%EF%B8%8FIOS%E2%86%90-%E2%86%92app%E2%9D%A4%EF%B8%8F-blue"></a>
   <br>
   ====================================
 </div>
