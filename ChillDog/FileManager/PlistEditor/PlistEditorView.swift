@@ -143,7 +143,7 @@ struct PlistEditorView: View {
             alert = CDAlert(title: "Экспорт не удался", message: "Этот plist не сериализуется.")
             return
         }
-        let name = (path as NSString).deletingPathExtension.lastPathComponent
+        let name = ((path as NSString).lastPathComponent as NSString).deletingPathExtension
         let suffix = format == .xml ? "xml" : "binary"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-\(suffix).plist")
         do {
