@@ -95,7 +95,7 @@ struct SettingsView: View {
                 infoRow("Модель", CDDevice.machineName)
                 infoRow("hotd0g", Hotd0gEngine.shared.isStarted ? "активен" : "не запущен")
                 infoRow("App Group", WorseQueryEngine.shared.isAppGroupAvailable
-                        ? "\(WorseQueryEngine.shared.activeGroupIdentifier)"
+                        ? "\(WorseQueryEngine.activeGroupIdentifier)"
                         : "недоступна (профиль без App Group)")
                 if let handle = WorseQueryEngine.shared.activeHandleValue {
                     infoRow("worse_query extension", "handle #\(handle) · \(WorseQueryEngine.shared.activeTargetPath ?? "—")")
