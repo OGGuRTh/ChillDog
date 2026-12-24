@@ -1,0 +1,2 @@
+solarium_26.jpg is copied from the Erosion project (https://github.com/Kianuni/Erosion),
+Copyright by its authors, distributed under GPL-3.0. See /NOTICE-Erosion.txt.

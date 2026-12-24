@@ -1,0 +1,18 @@
+NeoSpring respring payload
+
+Original project: https://github.com/rooootdev/neospring
+Vendored revision: 3ce9c3e6c580d5ca75d985d58457688e2d14b1ac (main)
+
+Credits from upstream:
+- @neonmodder123 — WebKit respring technique
+- @skadz108 — Swift port of the technique
+- @rooootdev — NeoSpring app, compatible with LiveContainer
+
+The HTML/JavaScript payload is kept byte-for-byte equivalent. In ChillDog it is
+hosted by ChillDog/NeoSpringRespring.swift. The only behavioural adjustments
+are: JavaScript is enabled explicitly in the WKWebViewConfiguration, the HTML
+is loaded once, it is presented as a black full-screen cover, and the cover
+auto-dismisses if SpringBoard did not restart (unsupported/patched system).
+
+Upstream did not ship a LICENSE file at the vendored revision. ChillDog does
+not claim ownership of the payload; see the upstream repository for its terms.
