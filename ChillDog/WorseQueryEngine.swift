@@ -85,7 +85,7 @@ final class WorseQueryEngine {
 
     private static func entitlementGroups() -> [String] {
     [fallbackAppGroup]
-}
+        
     }
 
     var isAppGroupAvailable: Bool {
