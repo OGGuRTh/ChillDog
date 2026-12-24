@@ -119,10 +119,11 @@ final class PlistEditorManager: ObservableObject {
         isWritable = false
         plistArray = [PlistItem(key: "Root", value: [], isExpanded: true)]
 
-        guard let data = Hotd0gEngine.shared.readFile(at: path, maxBytes: 32 * 1_048_576) else {
-            return false
-        }
-
+        guard let data = try? Hotd0gEngine.shared.readFile(
+    at: path,
+    maxBytes: 32 * 1_048_576) else {
+    return false
+}
         var detected: PropertyListSerialization.PropertyListFormat = .binary
         guard let object = try? PropertyListSerialization.propertyList(from: data, options: [], format: &detected) else {
             return false
