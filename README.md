@@ -26,7 +26,7 @@ VIBECODED!!!!!!!!!❤️
   
   CHILLDOG STATUS > beta
   <br>
-  Ai using now > DeepSeek Harness + ChatGPT
+  Ai using now > DeepSeek V4 Flash 0731
   <br>
   Tested devices > [IPhone 15,4/IOS 27.0.1 24A446]
   </div>
