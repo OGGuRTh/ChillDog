@@ -1,0 +1,27 @@
+name: Build ChillDog IPA
+
+on:
+  workflow_dispatch: # Запуск вручную по кнопке в интерфейсе GitHub
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Make build script executable
+        run: chmod +x build_chilldog_ipa.sh
+
+      - name: Run IPA build script
+        run: ./build_chilldog_ipa.sh
+
+      - name: Upload ChillDog.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChillDog-IPA
+          path: ChillDog.ipa
