@@ -1,0 +1,14 @@
+workflows:
+  ios-unsigned:
+    name: ChillDog 1.6 — Unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned IPA (Swiss Knife flow)
+        script: |
+          set -euo pipefail
+          bash build_chilldog_ipa.sh
+    artifacts:
+      - ChillDog.ipa

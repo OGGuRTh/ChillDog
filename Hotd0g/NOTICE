@@ -1,0 +1,25 @@
+hotd0g integration notice
+
+Upstream project: https://github.com/lostfnm/hotd0g
+Upstream author: Simon Münch (lostfnm)
+Copyright (C) 2026 Simon Münch (lostfnm)
+Vendored revision: 74196365492f8c1132587869b60984aa7f8ab978 (main, 2026-12-11)
+
+Hotd0gShim.h and Hotd0gShim.m are distributed under GNU GPL version 3
+or (at your option) any later version. The complete license text is in LICENSE.
+The upstream files retain their original copyright and license headers.
+
+ChillDog integration:
+- Hotd0gEngine.swift is a separate Swift adapter: it serializes all calls,
+  validates every path against the three roots documented upstream, checks
+  kernel-visible access after every grant instead of trusting a boolean,
+  and implements listing, reading, writing, rename, delete, import and export.
+- The file manager only follows real directories inside those roots. Symlinks
+  are displayed but never traversed.
+- The bundled legacy shim from the older ChillDog archives is NOT used; the
+  upstream revision above is vendored verbatim.
+- No support is claimed for Keychain, TCC, live Health data, or paths outside
+  /private/var/mobile/Containers, /private/var/mobile/Media and
+  /private/var/mobile/Library.
+
+ChillDog is not affiliated with or endorsed by the hotd0g author.
